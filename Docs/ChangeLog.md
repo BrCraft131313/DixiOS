@@ -121,3 +121,5 @@ November 26: v0.3.1 With RealOff
 
 November 27: Version 0.3.2 supports the reboot command via Linux SysCall 88 With the replacement of the EDX value from 0x4321fedc To 0x01234567 Regarding rebooting in Linux 32-bit && 0.3.3 support date
 And Comeback to Limbo X86 Emulator 
+
+December 15: TCC & VI & batterystat & Minecraft CMD-style
