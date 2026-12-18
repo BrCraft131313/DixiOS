@@ -5,5 +5,3 @@
 /UserSpace/bin/busybox setkeycodes e02b 240
 /UserSpace/bin/busybox mount -t sysfs sysfs /sys
 /UserSpace/bin/busybox mount -t proc proc /proc
-export HOME=/UserSpace/User/
-cd $HOME
