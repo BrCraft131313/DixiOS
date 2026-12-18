@@ -2,3 +2,4 @@ alias shell="/Apps/System-Apps/DixiOSShell/DixiOSShell"
 alias build_shell="/Apps/Development/TCC/tcc -static -nostdlib -Wl,-Ttext=0x1000 -Wl,-image-base=0x1000 -Wl,-e,_start shell.c -o DixiOSShell"
 alias vi="/UserSpace/bin/busybox vi"
 alias busybox="/UserSpace/bin/busybox/"
+export HOME=/UserSpace/User/
