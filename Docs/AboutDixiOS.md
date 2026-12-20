@@ -3,6 +3,8 @@
 
 [![](https://raw.githubusercontent.com/BrCraft131313/DixiOS/Home/DixiOS.png)](https://github.com/BrCraft131313/DixiOS/)
 
+[![](https://raw.githubusercontent.com/BrCraft131313/DixiOS/Home/DixiOSSecondLogo.png)](https://github.com/BrCraft131313/DixiOS/)
+
 ## Description 
 
 DixiOS is A Modular & x86_32 OS Based on 
