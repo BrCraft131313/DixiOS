@@ -1,0 +1,2 @@
+::sysinit:/UserSpace/bin/sh /etc/init.d/rcS
+::respawn:-/UserSpace/bin/sh
