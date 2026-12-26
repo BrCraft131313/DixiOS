@@ -1,9 +1,0 @@
-alias shell="/Apps/System-Apps/DixiOSShell/DixiOSShell"
-alias build_shell="/Apps/Development/TCC/tcc -static -nostdlib -Wl,-Ttext=0x1000 -Wl,-image-base=0x1000 -Wl,-e,_start shell.c -o DixiOSShell && echo Done!"
-alias vi="/UserSpace/bin/busybox vi"
-alias busybox="/UserSpace/bin/busybox"
-alias ls="/UserSpace/bin/busybox ls"
-alias cc="/Apps/Development/TCC/tcc -nostdinc -nostdlib -Wl,-dynamic-linker,/lib/ld-musl-i386.so.1 -I/libs/include /libs/crt1.o /libs/crti.o -L/libs -lc /libs/crtn.o"
-alias calc="/Apps/System-Apps/DixiOSCalc/DixiOSCalc"
-export HOME=/home/BrCraft131313
-cd "$HOME"
