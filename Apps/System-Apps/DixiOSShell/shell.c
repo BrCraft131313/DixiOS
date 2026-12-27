@@ -533,7 +533,41 @@ void print_battery_stat(void) {
     }
 }
 
+typedef struct {
+    unsigned long long ino;
+    unsigned long long off;
+    unsigned short reclen;
+    unsigned char type;
+    char name[];
+} LinuxDirent64;
 
+int sys_open(const char *path, int flags) {
+    int ret;
+    __asm__ volatile(
+        "int $0x80"
+        : "=a"(ret)
+        : "a"(5), "b"(path), "c"(flags), "d"(0)
+    );
+    return ret;
+}
+
+int sys_getdents64(int fd, char *buf, unsigned int size) {
+    int ret;
+    __asm__ volatile(
+        "int $0x80"
+        : "=a"(ret)
+        : "a"(220), "b"(fd), "c"(buf), "d"(size)
+    );
+    return ret;
+}
+
+void sys_close(int fd) {
+    __asm__ volatile(
+        "int $0x80"
+        :
+        : "a"(6), "b"(fd)
+    );
+}
 
 void execute_command(const char *cmd_line) {
     char expanded_buf[128];
@@ -551,7 +585,7 @@ void execute_command(const char *cmd_line) {
 
     if (str_compare(expanded_buf, "/help") == 0) {
         const char *help_default = 
-            "DixiOS Help (v0.4):\n"
+            "DixiOS Help (v0.5):\n"
             "  Use '/help <1-5>' to navigate command pages.\n"
             "  Use '/help <cmd>' to see specific command details.\n\n";
         print_string(help_default, str_len(help_default));
@@ -680,11 +714,11 @@ void execute_command(const char *cmd_line) {
     else if (str_compare(expanded_buf, "/info") == 0) {
         const char *info_msg = 
             "OS : DixiOS\n"
-            "Version : v0.4\n"
+            "Version : v0.5\n"
             "Architecture : x86_32\n"
             "Script Engine : DXS Multi-Command Supported (.dxs)\n"
             "Shell : DixiOS Shell\n"
-            "Features : TCC & Minecraft CMD-Style\n"
+            "Features : Real List CMD & Password\n"
             "Author : BrCraft131313\n\n";
 
         print_string(info_msg, str_len(info_msg));
@@ -1087,21 +1121,51 @@ void execute_command(const char *cmd_line) {
         }
     }
     else if (str_compare(expanded_buf, "/list") == 0) {
-        print_string("Directory Listing:\n", 19);
+    char buffer[1024];
 
-        for (int i = 0; i < MAX_FILES; i++) {
-            if (fs[i].used) {
+    int fd = sys_open(".", 0);
+
+    print_string("Directory Listing:\n", 19);
+
+    if (fd < 0) {
+        print_string("Error: Cannot open directory!\n", 31);
+        return;
+    }
+
+    int bytes;
+    int found = 0;
+
+    while ((bytes = sys_getdents64(fd, buffer, sizeof(buffer))) > 0) {
+        int pos = 0;
+
+        while (pos < bytes) {
+            LinuxDirent64 *entry =
+                (LinuxDirent64 *)(buffer + pos);
+
+            if (entry->reclen < 19 ||
+                pos + entry->reclen > bytes)
+                break;
+
+            if (entry->name[0] != '.') {
                 print_string("  ", 2);
-                print_string(fs[i].name, str_len(fs[i].name));
+                print_string(entry->name, str_len(entry->name));
 
-                if (fs[i].is_folder) {
+                if (entry->type == 4)
                     print_string(" <DIR>", 6);
-                }
 
                 print_string("\n", 1);
+                found = 1;
             }
+
+            pos += entry->reclen;
         }
     }
+
+    sys_close(fd);
+
+    if (!found)
+        print_string("  (Directory is empty)\n", 23);
+}
     else if (str_starts_with(expanded_buf, "/goto ")) {
         const char *foldername = expanded_buf + 5;
         int idx = find_file(foldername);
